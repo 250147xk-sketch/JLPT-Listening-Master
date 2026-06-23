@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT Listening Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="screen-container">
+        <div class="login-card">
+            <div class="brand-logo">
+                <div class="logo-icon-bg">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h2>JLPT Listening Master</h2>
+                <p>聴解特化トレーニングプラットフォーム</p>
+            </div>
+            
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-field">
+                    <label for="email"><i class="fa-regular fa-envelope"></i> メールアドレス</label>
+                    <input type="email" id="email" value="student@jlpt-master.edu" required>
+                </div>
+                <div class="input-field">
+                    <label for="password"><i class="fa-solid fa-lock"></i> パスワード</label>
+                    <input type="password" id="password" value="••••••••••••" required>
+                </div>
+                <button type="submit" class="btn-login-submit">
+                    ダッシュボードへログイン <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-footer">
+                留学生・外国人学習者向けのスマート学習システム
+            </div>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="dashboard-container hidden">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-graduation-cap"></i> JLPT
+            </div>
+            
+            <div class="user-profile-section">
+                <div class="avatar">U</div>
+                <div class="user-meta">
+                    <h4 id="user-display-name">ユーザー</h4>
+                    <span class="badge-status">プレミアム学習者</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <div class="menu-label">メインメニュー</div>
+                <a href="#" class="menu-item active"><i class="fa-solid fa-house"></i> ホーム</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> 学習履歴</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-chart-simple"></i> 統計・弱点分析</a>
+                <a href="#" class="menu-item" id="menu-past-papers" onclick="startPastPaperChallenge(event)"><i class="fa-solid fa-graduation-cap"></i> Past Papers</a>
+                
+                <div class="menu-label">JLPTコース</div>
+                <a href="#" class="menu-item nav-n1"><span class="nav-dot"></span> N1 対策</a>
+                <a href="#" class="menu-item nav-n2"><span class="nav-dot"></span> N2 対策</a>
+                <a href="#" class="menu-item nav-n3"><span class="nav-dot"></span> N3 対策</a>
+                <a href="#" class="menu-item nav-n4"><span class="nav-dot"></span> N4 対策</a>
+                <a href="#" class="menu-item nav-n5"><span class="nav-dot"></span> N5 対策</a>
+            </nav>
+            
+            <button class="btn-logout" onclick="handleLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i> ログアウト
+            </button>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="content-header">
+                <div class="header-left">
+                    <h1>Home Page</h1>
+                    <p class="subtitle">自分のレベルに合わせてスマートに聴解をマスターしよう</p>
+    
+                    <div class="score-dashboard-bar hidden" id="score-bar">
+                        <div class="score-stat">
+                            <span class="stat-label">Progress:</span>
+                            <span class="stat-value" id="progress-text">1 / 2 Q</span>
+                        </div>
+                        <div class="score-stat">
+            <span class="stat-label">Current Score:</span>
+            <span class="stat-value highlight" id="score-text">0 Pts</span>
+                
+                <div class="level-selector-box">
+                    <span class="selector-title">Learn By JLPT Level :</span>
+                    <div class="level-badge-grid">
+                        <button class="lvl-btn n5" onclick="switchLevel('N5')">JLPT N5</button>
+                        <button class="lvl-btn n4" onclick="switchLevel('N4')">JLPT N4</button>
+                        <button class="lvl-btn n3" onclick="switchLevel('N3')">JLPT N3</button>
+                        <button class="lvl-btn n2 active" onclick="switchLevel('N2')">JLPT N2</button>
+                        <button class="lvl-btn n1" onclick="switchLevel('N1')">JLPT N1</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="workspace-grid">
+                
+                <div class="card question-card">
+                    <div class="card-top-bar">
+                        <span class="category-tag"><i class="fa-regular fa-file-audio"></i> 課題理解問題</span>
+                        <span class="q-id">ID: #4821</span>
+                    </div>
+                    
+                    <div class="question-headline">
+                        <h2>会社で男の人と女の人が話しています。男の人はこのあと、まず何をしなければなりませんか？</h2>
+                    </div>
+
+                    <div class="modern-player">
+                        <button class="player-main-btn" id="play-button" onclick="toggleAudio()">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <div class="player-body">
+                            <div class="player-time-row">
+                                <span class="current-time" id="time-display">0:14</span>
+                                <span class="total-time">1:22</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar" id="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="choices-stack">
+                        <button class="choice-row" onclick="selectOption(this, 'neutral')">
+                            <span class="choice-num n1">1</span>
+                            <span class="choice-text">資料を印刷して会議室に持っていく</span>
+                        </button>
+                        
+                        <button class="choice-row" id="option-wrong" onclick="selectOption(this, 'wrong')">
+                            <span class="choice-num n2">2</span>
+                            <span class="choice-text">取引先に確認のメールを送る</span>
+                        </button>
+                        
+                        <button class="choice-row" id="option-correct" onclick="selectOption(this, 'correct')">
+                            <span class="choice-num n3">3</span>
+                            <span class="choice-text">部長にスケジュールを確認する</span>
+                        </button>
+                        
+                        <button class="choice-row" onclick="selectOption(this, 'neutral')">
+                            <span class="choice-num n4">4</span>
+                            <span class="choice-text">午後の会議のプロジェクターを準備する</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card ai-analysis-card">
+                    <div class="ai-header">
+                        <div class="ai-logo-spark">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>Gemini AI リアルタイム弱点解析</h3>
+                    </div>
+
+                    <div id="ai-prompt-state" class="ai-empty-view">
+                        <div class="empty-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h4>解答を選択してください</h4>
+                        <p>解答を選択すると、AIがあなたの間違え方の癖やスクリプト内の重要表現を瞬時に可視化します。</p>
+                    </div>
+
+                    <div id="ai-response-state" class="ai-response-view hidden">
+                        <div class="result-alert-bar" id="ai-status-header">
+                            <i class="fa-solid fa-circle-check"></i> 正解！スマートな聴解です。
+                        </div>
+
+                        <div class="ai-info-section">
+                            <h5><i class="fa-solid fa-comments"></i> 聴解スクリプトの罠</h5>
+                            <p class="script-bubble">女性：「あ、メールの前に、まずスケジュールを押さえておいて！」</p>
+                            <p class="section-desc">会話では「メールを送る」という単語も登場しますが、<strong>「〜の前に、まず」</strong>という時間順序の制約ルールによって上書きされています。</p>
+                        </div>
+
+                        <div class="ai-info-section error-reason">
+                            <h5><i class="fa-solid fa-lightbulb"></i> AIによる「なぜ間違えたか」の分析</h5>
+                            <p class="section-desc">この問題を間違えた場合、会話の「最後の一言による条件変更」を聞き落とす傾向があります。音声の終盤に出てくる接続詞に注意してください。</p>
+                        </div>
+
+                        <div class="ai-info-section dynamic-advice">
+                            <h5><i class="fa-solid fa-graduation-cap"></i> 次へのステップアップ提案</h5>
+                            <p class="section-desc">「まず」「その前に」「結局」など、アクションの優先順位をひっくり返す言葉を意識的にメモ化するトレーニングがN2合格の近道です！</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
