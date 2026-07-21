@@ -53,7 +53,7 @@
             </div>
 
             <div class="user-profile-section">
-                <div class="avatar">U</div>
+                <div class="avatar" id="user-avatar">U</div>
                 <div class="user-meta">
                     <h4 id="user-display-name">ユーザー</h4>
                     <span class="badge-status">プレミアム学習者</span>
@@ -62,9 +62,9 @@
 
             <nav class="sidebar-menu">
                 <div class="menu-label">メインメニュー</div>
-                <a href="#" class="menu-item active"><i class="fa-solid fa-house"></i> ホーム</a>
-                <a href="#" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> 学習履歴</a>
-                <a href="#" class="menu-item"><i class="fa-solid fa-chart-simple"></i> 統計・弱点分析</a>
+                <a href="#" class="menu-item active" id="menu-home" onclick="showHomeView(event)"><i class="fa-solid fa-house"></i> ホーム</a>
+                <a href="#" class="menu-item" id="menu-history" onclick="showHistoryView(event)"><i class="fa-solid fa-clock-rotate-left"></i> 学習履歴</a>
+                <a href="#" class="menu-item" id="menu-stats" onclick="showStatsView(event)"><i class="fa-solid fa-chart-simple"></i> 統計・弱点分析</a>
                 <a href="#" class="menu-item" id="menu-past-papers" onclick="startPastPaperChallenge(event)"><i
                         class="fa-solid fa-graduation-cap"></i> Past Papers</a>
 
@@ -96,112 +96,151 @@
                         <div class="score-stat">
                             <span class="stat-label">Current Score:</span>
                             <span class="stat-value highlight" id="score-text">0 Pts</span>
+                        </div>
+                    </div>
+                </div>
 
-                            <div class="level-selector-box">
-                                <span class="selector-title">Learn By JLPT Level :</span>
-                                <div class="level-badge-grid">
-                                    <button class="lvl-btn n5" onclick="switchLevel('N5')">JLPT N5</button>
-                                    <button class="lvl-btn n4" onclick="switchLevel('N4')">JLPT N4</button>
-                                    <button class="lvl-btn n3" onclick="switchLevel('N3')">JLPT N3</button>
-                                    <button class="lvl-btn n2 active" onclick="switchLevel('N2')">JLPT N2</button>
-                                    <button class="lvl-btn n1" onclick="switchLevel('N1')">JLPT N1</button>
-                                </div>
-                            </div>
+                <div class="level-selector-box">
+                    <span class="selector-title">Learn By JLPT Level :</span>
+                    <div class="level-badge-grid">
+                        <button class="lvl-btn n5" onclick="switchLevel('N5')">JLPT N5</button>
+                        <button class="lvl-btn n4" onclick="switchLevel('N4')">JLPT N4</button>
+                        <button class="lvl-btn n3" onclick="switchLevel('N3')">JLPT N3</button>
+                        <button class="lvl-btn n2 active" onclick="switchLevel('N2')">JLPT N2</button>
+                        <button class="lvl-btn n1" onclick="switchLevel('N1')">JLPT N1</button>
+                    </div>
+                </div>
             </header>
+            
+            <!-- ホーム画面：問題は表示せず、スマートアートのダッシュボードを表示 -->
+<div class="home-smart-grid" id="view-home">
 
-            <div class="workspace-grid">
+    <!-- Hero ウェルカムカード -->
+    <div class="card home-hero-card">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <span class="hero-eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> AIパワード学習</span>
+            <h2>ようこそ、<span id="hero-user-name">学習者</span>さん 👋</h2>
+            <p>今日も一緒に <strong id="hero-level-tag">JLPT N2</strong> の聴解をマスターしましょう。</p>
 
-                <div class="card question-card">
-                    <div class="card-top-bar">
-                        <span class="category-tag"><i class="fa-regular fa-file-audio"></i> 課題理解問題</span>
-                        <span class="q-id">ID: #4821</span>
-                    </div>
+            <div class="hero-actions">
+                <button class="btn-hero-primary" onclick="startPastPaperChallenge(event)">
+                    <i class="fa-solid fa-play"></i> Past Papers に挑戦
+                </button>
+                <button class="btn-hero-ghost" onclick="showStatsView(event)">
+                    <i class="fa-solid fa-chart-simple"></i> 弱点を見る
+                </button>
+            </div>
+        </div>
+    </div>
 
-                    <div class="question-headline">
-                        <h2>会社で男の人と女の人が話しています。男の人はこのあと、まず何をしなければなりませんか？</h2>
-                    </div>
+    <!-- クイック統計 (3ボックス) -->
+    <div class="home-stat-row">
+        <div class="card mini-stat mini-stat-blue">
+            <div class="mini-stat-icon"><i class="fa-solid fa-headphones"></i></div>
+            <div class="mini-stat-body">
+                <span class="mini-stat-label">解答した問題</span>
+                <span class="mini-stat-value" id="home-total-answered">0</span>
+            </div>
+        </div>
+        <div class="card mini-stat mini-stat-green">
+            <div class="mini-stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="mini-stat-body">
+                <span class="mini-stat-label">正解数</span>
+                <span class="mini-stat-value" id="home-total-correct">0</span>
+            </div>
+        </div>
+        <div class="card mini-stat mini-stat-orange">
+            <div class="mini-stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="mini-stat-body">
+                <span class="mini-stat-label">正答率</span>
+                <span class="mini-stat-value" id="home-accuracy">0%</span>
+            </div>
+        </div>
+    </div>
 
-                    <audio controls>
-                        <source src="audio/N3/1.mp3" type="audio/mpeg">
-                        お使いのブラウザは audio タグに対応していません。
-                    </audio>
-                    <div class="modern-player">
-                        <button class="player-main-btn" id="play-button" onclick="toggleAudio()">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                        <div class="player-body">
-                            <div class="player-time-row">
-                                <span class="current-time" id="time-display">0:14</span>
-                                <span class="total-time">1:22</span>
-                            </div>
-                            <div class="progress-track">
-                                <div class="progress-bar" id="progress-bar-fill"></div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- 現在のレベル & AI アドバイス -->
+    <div class="card home-level-card">
+        <div class="ai-header">
+            <div class="ai-logo-spark"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>現在のレベル</h3>
+        </div>
+        <div class="level-showcase">
+            <div class="level-ring" id="home-level-ring">N2</div>
+            <div class="level-showcase-body">
+                <h4 id="home-level-title">JLPT N2 対策</h4>
+                <p id="home-level-desc">ビジネス会話や少し長めの会話に慣れることが目標です。まずは1問解いてみましょう。</p>
+            </div>
+        </div>
+    </div>
 
-                    <div class="choices-stack">
-                        <button class="choice-row" onclick="selectOption(this, 'neutral')">
-                            <span class="choice-num n1">1</span>
-                            <span class="choice-text">資料を印刷して会議室に持っていく</span>
-                        </button>
+    <!-- Gemini AI カード（初期状態のみ表示） -->
+    <div class="card ai-analysis-card">
+        <div class="ai-header">
+            <div class="ai-logo-spark"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Gemini AI 弱点解析</h3>
+        </div>
+        <div class="ai-empty-view">
+            <div class="empty-icon"><i class="fa-solid fa-brain"></i></div>
+            <h4>Past Papers に挑戦しましょう</h4>
+            <p>問題に解答すると、AIがあなたの間違え方の癖やスクリプト内の重要表現を瞬時に可視化します。</p>
+        </div>
+    </div>
 
-                        <button class="choice-row" id="option-wrong" onclick="selectOption(this, 'wrong')">
-                            <span class="choice-num n2">2</span>
-                            <span class="choice-text">取引先に確認のメールを送る</span>
-                        </button>
+</div>
 
-                        <button class="choice-row" id="option-correct" onclick="selectOption(this, 'correct')">
-                            <span class="choice-num n3">3</span>
-                            <span class="choice-text">部長にスケジュールを確認する</span>
-                        </button>
-
-                        <button class="choice-row" onclick="selectOption(this, 'neutral')">
-                            <span class="choice-num n4">4</span>
-                            <span class="choice-text">午後の会議のプロジェクターを準備する</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card ai-analysis-card">
+            <!-- 学習履歴 (Learning History) 画面 -->
+            <div class="view-panel hidden" id="view-history">
+                <div class="card history-card">
                     <div class="ai-header">
-                        <div class="ai-logo-spark">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <h3>Gemini AI リアルタイム弱点解析</h3>
+                        <div class="ai-logo-spark"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h3>学習履歴</h3>
                     </div>
 
-                    <div id="ai-prompt-state" class="ai-empty-view">
-                        <div class="empty-icon"><i class="fa-solid fa-brain"></i></div>
-                        <h4>解答を選択してください</h4>
-                        <p>解答を選択すると、AIがあなたの間違え方の癖やスクリプト内の重要表現を瞬時に可視化します。</p>
+                    <div id="history-empty" class="ai-empty-view">
+                        <div class="empty-icon"><i class="fa-solid fa-inbox"></i></div>
+                        <h4>まだ解答履歴がありません</h4>
+                        <p>Past Papers チャレンジで問題に解答すると、ここに解答履歴が時系列で表示されます。</p>
                     </div>
 
-                    <div id="ai-response-state" class="ai-response-view hidden">
-                        <div class="result-alert-bar" id="ai-status-header">
-                            <i class="fa-solid fa-circle-check"></i> 正解！スマートな聴解です。
+                    <div id="history-list" class="history-list hidden"></div>
+                </div>
+            </div>
+
+            <!-- 統計・弱点分析 (Stats & Weakness Analysis) 画面 -->
+            <div class="view-panel hidden" id="view-stats">
+                <div class="card stats-card">
+                    <div class="ai-header">
+                        <div class="ai-logo-spark"><i class="fa-solid fa-chart-simple"></i></div>
+                        <h3>統計・弱点分析</h3>
+                    </div>
+
+                    <div id="stats-empty" class="ai-empty-view">
+                        <div class="empty-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h4>まだ統計データがありません</h4>
+                        <p>Past Papers チャレンジに挑戦すると、正答率やレベル別の弱点分析がここに表示されます。</p>
+                    </div>
+
+                    <div id="stats-body" class="hidden">
+                        <div class="stats-summary-grid">
+                            <div class="stat-box">
+                                <span class="stat-box-label">解答数</span>
+                                <span class="stat-box-value" id="stat-total">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-box-label">正解数</span>
+                                <span class="stat-box-value" id="stat-correct">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-box-label">正答率</span>
+                                <span class="stat-box-value" id="stat-rate">0%</span>
+                            </div>
                         </div>
 
-                        <div class="ai-info-section">
-                            <h5><i class="fa-solid fa-comments"></i> 聴解スクリプトの罠</h5>
-                            <p class="script-bubble">女性：「あ、メールの前に、まずスケジュールを押さえておいて！」</p>
-                            <p class="section-desc">
-                                会話では「メールを送る」という単語も登場しますが、<strong>「〜の前に、まず」</strong>という時間順序の制約ルールによって上書きされています。</p>
-                        </div>
-
-                        <div class="ai-info-section error-reason">
-                            <h5><i class="fa-solid fa-lightbulb"></i> AIによる「なぜ間違えたか」の分析</h5>
-                            <p class="section-desc">この問題を間違えた場合、会話の「最後の一言による条件変更」を聞き落とす傾向があります。音声の終盤に出てくる接続詞に注意してください。
-                            </p>
-                        </div>
-
-                        <div class="ai-info-section dynamic-advice">
-                            <h5><i class="fa-solid fa-graduation-cap"></i> 次へのステップアップ提案</h5>
-                            <p class="section-desc">「まず」「その前に」「結局」など、アクションの優先順位をひっくり返す言葉を意識的にメモ化するトレーニングがN2合格の近道です！</p>
-                        </div>
+                        <h5 class="stats-subheading"><i class="fa-solid fa-layer-group"></i> レベル別 正答率（弱点分析）</h5>
+                        <div id="stats-by-level"></div>
                     </div>
                 </div>
-
             </div>
         </main>
     </div>

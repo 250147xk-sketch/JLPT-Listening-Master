@@ -15,10 +15,7 @@ $options = [
     PDO::ATTR_EMULATE_PREPARES   => false,                  // SQLインジェクション対策
 ];
 
-try {
-     $pdo = new PDO($dsn, $user, $pass, $options);
-} catch (\PDOException $e) {
-     // 接続エラーが起きた場合はメッセージを表示
-     die("Database Connection Failed: " . $e->getMessage());
-}
-?>
+// NOTE: this no longer die()s directly. It throws PDOException instead,
+// so callers (like get_questions.php) can catch it and return proper JSON
+// errors instead of breaking response.json() on the frontend.
+$pdo = new PDO($dsn, $user, $pass, $options);
